@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102820">
+<title>观鸟器 · 相机</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102820;color:#f6f5e9;font:16px/1.55 system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:20px 16px 38px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:18px}header{margin-bottom:20px}nav{margin-bottom:10px}
+small,.muted,footer{color:#b8cdc2;font-size:14px}strong,a,.lime{color:#d2f5a2}a{overflow-wrap:anywhere}
+button{font:inherit;font-size:14px;border:1px solid #739285;color:inherit;background:transparent;border-radius:8px;padding:5px 11px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1.42fr 1fr;gap:22px;align-items:start}figure{margin:0;position:relative;aspect-ratio:4/3;background:#081710;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+figure img,figure a{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+figure:fullscreen{width:100vw;height:100vh;border-radius:0}
+[hidden]{display:none!important}.stale img{opacity:.28}figcaption{position:absolute;padding:6px 12px;background:#102820e6;border-radius:6px;font-size:14px}
+#box{position:absolute;border:2px solid #b6ff79;box-shadow:0 0 0 1px #12261d77;pointer-events:none}
+#verdict{margin-top:12px;font-size:21px;font-weight:650}#detail{margin:8px 0 2px}#meta{margin-top:6px}
+section{min-width:0}.transfer{border-top:1px solid #426756;margin-top:20px;padding-top:16px;display:grid;grid-template-columns:128px 1fr;gap:16px}
+.transfer p{margin-top:4px}#bar{display:block;width:100%;accent-color:#b5e98d;margin:8px 0}footer{margin-top:20px}
+@media(max-width:740px){main{max-width:570px;padding-top:12px}.grid{grid-template-columns:1fr;gap:18px}header{margin-bottom:14px}.transfer{grid-template-columns:94px 1fr;gap:12px}h1{font-size:22px}#verdict{font-size:19px}}
+</style>
+<main>
+<header><h1>观鸟器</h1><span class="muted" id="signal">连接相机中…</span></header>
+<div class="grid">
+<section>
+<nav><h2>实时取景</h2><button id="full" type="button" hidden>全屏</button></nav>
+<figure id="screen" class="stale"><img id="video" alt="实时画面" hidden><figcaption id="connection">等待摄像头…</figcaption></figure>
+<p id="verdict">正在读取识别结果…</p>
+<p id="detail" class="muted"></p><p class="muted" id="count"></p>
+</section>
+<section>
+<nav><h2>最近一次检测到鸟</h2><span id="hitTime" class="lime"></span></nav>
+<figure><a id="hitLink" target="_blank" rel="noopener"><img id="hit" hidden alt="模型命中的原图，点开查看"><span id="box" hidden></span></a><figcaption id="empty">还没有检测到鸟</figcaption></figure>
+<p id="meta"></p><small id="decision">识别达到门槛后，这里会留下当时的照片。</small>
+</section>
+</div>
+<section class="transfer">
+<figure><a id="outLink" target="_blank" rel="noopener"><img id="out" hidden alt="送往移远的原图"></a><small id="none">待发照片</small></figure>
+<div><div class="row"><h2>最近一张送往 4G 的照片</h2><small id="number"></small></div>
+<p id="phase">还没有提交照片。</p><progress id="bar" hidden></progress><p class="muted" id="note"></p></div>
+</section>
+<footer>上方取景和识别都来自 XIAO，绿框只标在模型看过的照片上。点照片可查看原图。检测到人的照片不上传。鸟类分数达到 80% 可直接提交，65% 到 80% 之间需连续两帧确认。<br>要确认手机已收齐，请切回可上网的网络，打开自己的网页相册，核对照片编号。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), pct=x=>(x*100).toFixed(1)+'%', age=x=>x<0?'暂无':x<60?x+' 秒前':x<3600?Math.floor(x/60)+' 分钟前':Math.floor(x/3600)+' 小时前';
+async function read(url,as){
+ const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),5500);
+ try{const r=await fetch(url,{signal:stop.signal,cache:'no-store'});if(!r.ok)throw Error(r.status);return await r[as]()}
+ finally{clearTimeout(timer)}
+}
+async function picture(key,url){
+ const img=$(key);if(img.dataset.url===url)return;
+ const src=URL.createObjectURL(await read(url,'blob'));
+ try{const test=new Image();test.src=src;await test.decode()}catch(e){URL.revokeObjectURL(src);throw e}
+ if(img.src)URL.revokeObjectURL(img.src);
+ img.src=src;img.hidden=false;img.dataset.url=url;
+ if($(key+'Link'))$(key+'Link').href=src;
+}
+function clearPhoto(key){
+ const img=$(key);if(img.src)URL.revokeObjectURL(img.src);img.removeAttribute('src');img.hidden=true;delete img.dataset.url;
+ $(key+'Link').removeAttribute('href')
+}
+let stale;
+function paused(){$('screen').classList.add('stale');$('connection').hidden=false;$('connection').textContent='画面已暂停，正在重连…'}
+async function live(){
+ let delay=100;
+ try{if(!document.hidden){
+ const img=$('video');delete img.dataset.url;await picture('video','/frame.jpg');
+ $('screen').classList.remove('stale');$('connection').hidden=true;clearTimeout(stale);stale=setTimeout(paused,5000)
+ }}catch{paused();delay=1200}finally{setTimeout(live,document.hidden?1000:delay)}
+}
+async function update(){
+ let wait=1050;
+ try{
+ if(document.hidden)return;
+ const d=await read('/status','json'),t=d.transfer;
+ const late=d.inferenceAge<0||d.inferenceAge>20,good=!late&&d.positive;
+ $('signal').textContent=late?'等待模型结果':'最近推理 '+age(d.inferenceAge);
+ $('verdict').textContent=late?'等待模型更新':d.candidate<0?'本轮取景或解码失败':good?'本轮检测到鸟':'本轮未达到门槛';
+ $('verdict').className=good?'lime':'';
+ $('detail').textContent='本轮鸟类分数 '+(late||d.candidate<0?'—':pct(d.candidate))+'　识别门槛 '+pct(d.threshold);
+ $('count').textContent='本次开机已识别 '+d.frames+' 帧，命中 '+d.hits+' 帧（非鸟只数）';
+ $('phase').textContent=({idle:'还没有提交照片。',waiting:'等待 EC200U 取图',sending:'EC200U 已请求第 '+t.parts+'/'+t.total+' 片',retrying:'未收到模组确认，正在重试',accepted:'模组已确认发送，收图请核对相册',cooldown:'模组已确认发送，冷却还剩 '+Math.max(0,30-t.age)+' 秒',dropped:'模组拒收这张照片'})[t.phase];
+ $('number').textContent=t.id?'编号 '+t.id+'　'+pct(t.score/1000):'';
+ $('bar').hidden=!['sending','retrying'].includes(t.phase);$('bar').max=t.total||1;$('bar').value=t.parts;
+ let active=['waiting','sending','retrying'].includes(t.phase);
+ $('note').textContent=t.id?((t.restored?'重启后恢复。':'')+(active?(t.saved?'待发原图已写入闪存。':'仅保存在内存，请勿断电。'):'')+(active&&t.age>15?'已等待 '+t.age+' 秒，请检查串口线和模组网络。':'')):'';
+ if(!t.image){clearPhoto('out');$('none').hidden=false}
+ else try{await picture('out','/transfer.jpg?v='+t.id);$('none').hidden=true}catch{clearPhoto('out');$('none').hidden=false}
+ if(!d.hit){clearPhoto('hit');$('empty').hidden=false;$('empty').textContent=d.age<0?'还没有检测到鸟':'命中图像暂不可用';$('box').hidden=true}
+ else try{
+ await picture('hit','/bird.jpg?v='+d.hit);$('empty').hidden=true;
+ const [x,y,w,h]=d.box,box=$('box');
+ box.hidden=!w||!h;Object.assign(box.style,{left:x/6.4+'%',top:y/4.8+'%',width:w/6.4+'%',height:h/4.8+'%'})
+ }catch{clearPhoto('hit');$('box').hidden=true;$('empty').hidden=false;$('empty').textContent='正在取回新照片…';wait=300}
+ $('hitTime').textContent=d.age<0?'':age(d.age);
+ $('meta').textContent=d.age<0?'':'命中分数 '+pct(d.score);
+ $('decision').textContent=({none:'达标后保留命中原图。',person:'画面里还检测到人，这张照片只在相机上保留。',confirm:'需要连续两帧在同一位置看到鸟。这一帧只在相机上保留。',offered:'已提交，编号 '+d.match,cooldown:'当时处于 30 秒冷却期，这一帧仅在本地保留。',pending:'上一张还没发完，这一帧仅在本地保留。',busy:'发送任务当时未就绪，这一帧仅在本地保留。',oversize:'原图超过 96,000 字节，未上传。',disabled:'发送任务不可用，这帧仅本地可见。'})[d.reason]
+ }catch{
+ $('signal').textContent='识别状态连接中断';$('verdict').textContent='等待相机重新连接';$('verdict').className='';
+ $('detail').textContent='';$('hitTime').textContent='上次读取';$('phase').textContent='暂时无法读取进度，正在重试';$('bar').hidden=true;$('note').textContent='';wait=2200
+ }finally{setTimeout(update,wait)}
+}
+if(document.fullscreenEnabled){$('full').hidden=false;$('full').onclick=()=>$('screen').requestFullscreen().catch(()=>{})}
+live();update();
+</script></html>

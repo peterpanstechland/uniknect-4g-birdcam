@@ -1,0 +1,6 @@
+Entrance 126 x 106 over floor, bay 126 x 92. Perch axial centre 150 from partition.
+SolidCraft 87 bodies. Full interference check closed / lifted: 0 / 0. No omitted pairs.
+4 x M3 spacers: length 12, centres x=+/-47 and z=39/105. Both 1 mm washers represented.
+Rear protrusion of header pins 10, nominal gap to panel 3. Port windows clear of 3 example plug bodies.
+Battery removal min lateral gap 3.75 to CamHeadL. Tall component allowance 25. Wires, bag seam, real plug overmolds excluded.
+Board size and pitch estimated. No antenna or in-field focus test. No drill coordinates verified physically.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64mm" height="28mm" viewBox="0 0 64 28">
+<g id="CUT" stroke="#ff0000" fill="none" stroke-width="0.05">
+<polygon points="7.875,15.075 26.125,15.075 26.125,12.925 7.875,12.925" />
+<polygon points="4,24 30,24 30,4 4,4" />
+<circle cx="47" cy="15" r="1.8" />
+<polygon points="34,24 60,24 60,6 56,6 56,4.15 38,4.15 38,6 34,6" />
+</g>
+</svg>

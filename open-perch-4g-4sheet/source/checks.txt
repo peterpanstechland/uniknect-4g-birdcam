@@ -1,0 +1,40 @@
+  5.000 mm nearest edge, 4.000 mm between parts, 82.2% net material
+cut\01-Floor : 33 paths, bounds 7.000, 5.000, 293.000, 194.500
+  4.500 mm nearest edge, 4.000 mm between parts, 77.1% net material
+cut\02-Left : 12 paths, bounds 5.000, 4.500, 293.000, 195.000
+  5.000 mm nearest edge, 4.000 mm between parts, 75.1% net material
+cut\03-Right : 12 paths, bounds 5.000, 5.500, 293.000, 195.000
+  4.500 mm nearest edge, 5.763 mm between parts, 82.2% net material
+cut\04-Corners : 20 paths, bounds 5.000, 4.500, 295.000, 195.500
+  4.500 mm nearest edge, 5.763 mm between parts, 82.2% net material
+alternative\04-SideTabs : 20 paths, bounds 5.000, 4.500, 295.000, 195.500
+  4.000 mm nearest edge, 4.000 mm between parts, 54.2% net material
+test\Fit-64x28 : 4 paths, bounds 4.000, 4.000, 60.000, 24.000
+Test coupons fit in sheet 03 offcut, at sheet coordinates (52,27.5) from upper left.
+A   148.000 x 286.000   2 mm   20 openings
+B   136.000 x 183.850   2 mm   3 openings
+C   136.000 x 183.850   2 mm   6 openings
+D   76.000 x 118.850   2 mm   4 openings
+T   18.000 x 117.000   2 mm   0 openings
+Q   16.000 x 118.850   2 mm   0 openings
+E   76.000 x 118.850   2 mm   5 openings
+Y   18.000 x 117.000   2 mm   0 openings
+S   16.000 x 118.850   2 mm   0 openings
+F   109.480 x 286.000   2 mm   0 openings
+G   107.480 x 286.000   2 mm   0 openings
+H   88.000 x 44.000   2 mm   2 openings
+I   88.000 x 44.000   2 mm   2 openings
+J   48.000 x 34.000   2 mm   3 openings
+K   52.000 x 30.000   2 mm   2 openings
+L   136.000 x 76.000   2 mm   2 openings
+M   158.000 x 51.850   2 mm   1 openings
+N   158.000 x 51.850   2 mm   1 openings
+P   31.980 x 15.600   2 mm   0 openings
+W   48.000 x 34.000   2 mm   2 openings
+U1   90.000 x 12.000   2 mm   0 openings
+U2   90.000 x 12.000   2 mm   0 openings
+V1   90.000 x 12.000   2 mm   0 openings
+V2   90.000 x 12.000   2 mm   0 openings
+4 sheets 300 x 200 x 2 mm, 77 paths = 24 profiles + 53 apertures. SVG and DXF checked. 4 mm minimum part spacing.
+04-SideTabs replaces 04-Corners ONLY for the side-tab version. Both sets of slots are provisional. Verify 1:1 print before cutting.
+25 CAD bodies, 24 sketches DOF 0. Full interference checks 0. Round through holes 20. Check actual acrylic and kerf.

@@ -1,0 +1,10 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+__pycache__/
+gateway/bird_config.py
+ec200/bird_config.py
+gallery/mqtt.env
+*.sqlite*
+.venv/

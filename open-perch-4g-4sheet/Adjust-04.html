@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>观鸟屋 · 第 4 张后板调孔</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5ef;color:#193b39;font:16px/1.65 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1120px;display:grid;grid-template-columns: minmax(340px,435px) 1fr;gap:32px;margin:4vh auto;padding:20px}header{letter-spacing:.12em;font-size:12px;font-weight:bold;color:#11644b}h1{font-size:28px;margin:8px 0 12px}section,article{background:white;padding:25px;border-radius:18px}p{margin:8px 0 15px}small,footer{display:block;color:#44645f;font-size:14px}button,select,input,a{font:inherit;padding:8px 11px;border:1px solid #b6cdc3;border-radius:7px;background:white;color:#174941}select{width:100%;margin-bottom:15px}input{width:100%}label{display:block;font-size:14px;font-weight:bold}a{display:inline-block;background:#125943;color:#fff;text-decoration:none;border-color:#125943}button{cursor:pointer}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.buttons{display:flex;gap:10px;margin:16px 0}#msg{color:#a44821;font-weight:bold}#paper{width:100%;max-height:65vh;display:block;margin:auto}figure{margin:0}a[aria-disabled="true"]{opacity:.4;pointer-events:none}footer{text-align:center;font-size:13px}#size{font-size:14px;color:#ad521a;font-weight:bold;margin:10px 0}
+@media(max-width:810px){main{display:flex;flex-direction:column;margin:0;padding:12px;gap:15px}}
+@page{size:A4 portrait;margin:0}
+@media print{body,main,article,figure{margin:0;padding:0;background:white;display:block;border:0}section,header,footer,#size{display:none}#paper{display:block;width:180mm;height:244mm;max-height:none;margin:18mm auto 0}body[data-invalid="yes"] main{display:none}body[data-invalid="yes"]:after{content:"孔距超出范围，请核对输入。"}}
+</style>
+<main><section><header>OPEN PERCH 4G　 /　 LASERBOX</header>
+<h1>第 4 张 · 调整铜柱孔距</h1>
+<p>从设备舱往后看，元件面朝你，天线端在左，电源口在右。量四个安装孔的<strong>圆心间距</strong>，单位为毫米。</p>
+<select id="kind" aria-label="选择板型"><option value="0">四角孔版　按实拍板型估算</option><option value="1">侧耳孔版　按 GitHub 丝印图估算</option></select>
+<div class="controls">
+<label>横向孔距<input id="dx" type="number" min="76" max="102" step="0.1"></label>
+<label>纵向孔距<input id="dz" type="number" min="60" max="82" step="0.1"></label>
+<label>孔组左右偏移<input id="ox" type="number" min="-6" max="6" step="0.1"></label>
+<label>孔组上下偏移<input id="oz" type="number" min="-4" max="4" step="0.1"></label></div>
+<small style="margin-top:12px">默认以板宽中线与离底面 72 mm 的交点为原点，向右和向上取正值。四角孔版通常居中，侧耳孔版往右偏 5 mm。</small>
+<p id="msg" role="status"></p>
+<div class="buttons"><button id="pr">打印纸样</button><a id="save" download="04-Custom.svg">导出第 4 张 SVG</a></div>
+<small>只改变后板 C 的四个 10 × 7 长孔，不改侧壁开窗或 SolidCraft 模型。导出后用它替换原来的第 4 张。打印选 A4、100%、无页眉页脚，先量校准线再对孔。请检查垫片是否避开焊点和元件，并试插天线、USB 和 DC 线。</small>
+</section>
+<article><header>后板 C　 /　 实际尺寸纸样</header><div id="size"></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" id="paper" width="180mm" height="244mm" viewBox="0 0 180 244">
+<g fill="#18483e" font-family="Microsoft YaHei, sans-serif" font-size="4" text-anchor="middle">
+<text x="90" y="7" font-size="5.3" font-weight="bold">后板 C　 /　 舱内视角</text>
+<text id="caption" x="90" y="15"></text>
+<text x="90" y="71">天线在左　·　电源在右</text>
+<text x="90" y="145">橙色十字为中心，虚线为垫片范围</text>
+<text x="90" y="234">校准线 100 mm　 /　仅供打印核对</text></g>
+<g id="cut" transform="translate(17 12.5)" fill="none" stroke="#163434" stroke-width=".3"></g>
+<g id="marks" transform="translate(17 12.5)" fill="none" stroke="#c25924" stroke-width=".25"></g>
+<path d="M40 220v6m0-3h100m0-3v6" stroke="#193934" stroke-width=".25"/></svg></figure>
+<footer>可调范围仅用于同系列板。未包含铜柱、线材及天线的实体校验。</footer>
+</article></main>
+<script>
+const source="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300mm\" height=\"200mm\" viewBox=\"0 0 300 200\">\n<g id=\"CUT\" stroke=\"#ff0000\" fill=\"none\" stroke-width=\"0.05\">\n<circle cx=\"45\" cy=\"47.65\" r=\"1.8\" />\n<circle cx=\"101\" cy=\"47.65\" r=\"1.8\" />\n<rect x=\"21\" y=\"153.15\" width=\"10\" height=\"7\" rx=\"3.5\" ry=\"3.5\" />\n<rect x=\"21\" y=\"87.15\" width=\"10\" height=\"7\" rx=\"3.5\" ry=\"3.5\" />\n<rect x=\"115\" y=\"153.15\" width=\"10\" height=\"7\" rx=\"3.5\" ry=\"3.5\" />\n<rect x=\"115\" y=\"87.15\" width=\"10\" height=\"7\" rx=\"3.5\" ry=\"3.5\" />\n<polygon points=\"5,193.65 28,193.65 28,195.5 46,195.5 46,193.65 100,193.65 100,195.5 118,195.5 118,193.65 141,193.65 141,79.65 73,11.65 5,79.65\" />\n<circle cx=\"227\" cy=\"104.65\" r=\"10\" />\n<circle cx=\"208\" cy=\"104.65\" r=\"1.8\" />\n<circle cx=\"246\" cy=\"104.65\" r=\"1.8\" />\n<polygon points=\"159,193.65 182,193.65 182,195.5 200,195.5 200,193.65 254,193.65 254,195.5 272,195.5 272,193.65 295,193.65 295,79.65 227,11.65 159,79.65\" />\n<circle cx=\"178\" cy=\"44.5\" r=\"1.8\" />\n<circle cx=\"122\" cy=\"44.5\" r=\"1.8\" />\n<polygon points=\"218,4.5 82,4.5 82,12.5 150,80.5 218,12.5\" />\n<circle cx=\"10.6568542\" cy=\"50.254834\" r=\"1.8\" />\n<circle cx=\"50.254834\" cy=\"10.6568542\" r=\"1.8\" />\n<polygon points=\"5,67.2253967 67.2253967,5 5,5\" />\n<circle cx=\"249.745166\" cy=\"10.6568542\" r=\"1.8\" />\n<circle cx=\"289.3431458\" cy=\"50.254834\" r=\"1.8\" />\n<polygon points=\"232.7746033,5 295,67.2253967 295,5\" />\n</g>\n</svg>", f=x=>Math.round(x*1000)/1000
+function remake(dx,dz,ox,oz){
+ if(![dx,dz,ox,oz].every(Number.isFinite)||dx<76||dx>102||dz<60||dz>82||Math.abs(ox)>6||Math.abs(oz)>4)return null
+ let i=0,marks='',centers=[]
+ const all=source.replace(/<rect [^>]*width="10" height="7"[^>]*\/>/g,()=>{
+ const x=f(73+ox+(i<2?-1:1)*dx/2),y=f(123.65-oz+(i%2?-1:1)*dz/2)
+ i++;centers.push([x,y])
+ marks+='<g transform="translate('+x+' '+y+')"><circle r="7" stroke-dasharray="1 .8"/><path d="M-2.5 0h5 M0 -2.5v5"/></g>'
+ return '<rect x="'+f(x-5)+'" y="'+f(y-3.5)+'" width="10" height="7" rx="3.5" ry="3.5" />'
+ })
+ if(i!==4||centers.some(([x,y])=>Math.abs(x-73)>54||195.65-y>115))return null
+ let c=all.split('<g id="CUT"')[1];c=c.slice(c.indexOf('>')+1,c.indexOf('/>',c.indexOf('<polygon '))+2)
+ return {all,c,marks,centers}
+}
+const el=id=>document.getElementById(id),v=['dx','dz','ox','oz'].map(el)
+let url
+function update(){
+ const [x,y,u,w]=v.map(n=>n.valueAsNumber), r=remake(x,y,u,w),a=el('save')
+ if(url)URL.revokeObjectURL(url)
+ document.body.dataset.invalid=r?'no':'yes';el('pr').disabled=!r;a.setAttribute('aria-disabled',String(!r))
+ el('cut').innerHTML=r?r.c:'';el('marks').innerHTML=r?r.marks:''
+ el('caption').textContent=r?'横向 '+x+'　纵向 '+y+'　左右偏移 '+u+'　上下偏移 '+w:''
+ el('size').textContent=el('caption').textContent
+ if(!r){a.removeAttribute('href');el('msg').textContent='请检查孔距和偏移，安装槽或垫片可能靠近侧壁或屋顶。';return}
+ el('msg').textContent='';url=URL.createObjectURL(new Blob([r.all],{type:'image/svg+xml'}));a.href=url
+}
+function preset(){const p=el('kind').value==='1'?[80,79,5,0]:[94,66,0,0];v.forEach((n,i)=>n.value=p[i]);update()}
+el('kind').onchange=preset;el('pr').onclick=()=>window.print();v.forEach(a=>a.oninput=update);preset()
+</script></html>
